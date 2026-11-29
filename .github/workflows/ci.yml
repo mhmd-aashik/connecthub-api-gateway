@@ -59,13 +59,13 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Install OpenShift CLI
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/master'
         uses: redhat-actions/openshift-tools-installer@v1
         with:
           oc: latest
 
       - name: Login to OpenShift
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/master'
         uses: redhat-actions/oc-login@v1
         with:
           openshift_server_url: ${{ secrets.OPENSHIFT_SERVER }}
@@ -73,13 +73,13 @@ jobs:
           namespace: ${{ secrets.OPENSHIFT_NAMESPACE }}
 
       - name: Deploy to OpenShift
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/master'
         run: |
           oc set image deployment/connecthub-api-gateway \
             "*=ghcr.io/${{ github.repository }}:${{ github.sha }}"
 
       - name: Verify rollout
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/master'
         run: |
           oc rollout status deployment/connecthub-api-gateway \
             --timeout=180s
